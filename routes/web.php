@@ -4,7 +4,7 @@ use App\Http\Controllers\Auth\LoginController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return redirect()->route('login');
+    return view('index');
 });
 
 Route::middleware('guest')->group(function () {
@@ -14,11 +14,17 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [LoginController::class, 'store'])
         ->middleware('throttle:login')
         ->name('login.store');
+
+    Route::get('/register', [LoginController::class, 'createRegister'])
+        ->name('register');
+
+    Route::post('/register', [LoginController::class, 'register'])
+        ->name('register.store');
 });
 
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', function () {
-        return view('dashboard');
+        return view('Dashboard.dashboard');
     })->name('dashboard');
 
     Route::post('/logout', [LoginController::class, 'destroy'])
